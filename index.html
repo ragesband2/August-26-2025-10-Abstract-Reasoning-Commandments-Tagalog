@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Abstract Reasoning Commandments</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .highlight {
+            background-color: #ffd700;
+            border-radius: 4px;
+            padding: 2px 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .highlight:hover {
+            background-color: #ffed4a;
+            transform: scale(1.05);
+        }
+        
+        .commandment-row {
+            transition: all 0.3s ease;
+        }
+        
+        .commandment-row:hover {
+            background-color: #f8fafc;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .speaking {
+            animation: pulse 1s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-blue-800 mb-2">10 Abstract Reasoning Commandments</h1>
+            <p class="text-lg text-gray-600">Para sa pagpiniktuhan ang mahahalagang dokumento</p>
+        </header>
+
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
+            <table class="w-full">
+                <thead class="bg-blue-600 text-white">
+                    <tr>
+                        <th class="py-3 px-4 text-left">#</th>
+                        <th class="py-3 px-4 text-left">Commandment</th>
+                        <th class="py-3 px-4 text-left">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="commandmentsTable">
+                    <!-- Table rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-xl font-semibold mb-4 text-blue-800">Important Notes:</h2>
+            <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                <li><strong>Ilagay sa Clearbook:</strong> Lahat ng mahahalagang dokumento upang hindi mawala.</li>
+                <li><strong>Dalhin palagi:</strong> Levothyroxine tablets at Calcium tablet.</li>
+                <li><strong>Lapel Mic:</strong> Dalhin lamang kung nasa eskwelahan. Sa labas ng dorm o loob ng dorm ay okay na walang mic.</li>
+                <li><strong>Mental Health:</strong> Kapag may mga problema sa relasyon, pumunta sa Guidance Counselor.</li>
+                <li><strong>Laundry Basket:</strong> Iwan sa dorm. Dalhin lahat ng maduming damit sa dorm para ikalabas ulit sa ikalawang linggo.</li>
+                <li><strong>Levothyroxine:</strong> Inumin araw-araw, isa beses kada araw.</li>
+                <li><strong>Sabado Routine:</strong> 8 AM - Uminom ng levothyroxine. Pagkatapos ay impake ang maduming damit gamit ang IUWI para ilabas sa Miyerkules.</li>
+                <li><strong>Bedsheet Change:</strong> 8:30 AM Sabado - Palitan ang bedsheets, pillowcase, at kumot.</li>
+                <li><strong>Packing:</strong> 9 AM Sabado - Tapos na ang pag-iimpake ng lahat ng gamit!</li>
+                <li><strong>Personal Care:</li> Biyan ang pagliligo tuwing Biyernes bago matulog.</li>
+            </ul>
+        </div>
+
+        <footer class="text-center text-gray-500 mt-8">
+            <p>Click sa anumang salita upang marinig ang AI voice</p>
+        </footer>
+    </div>
+
+    <script>
+        const commandments = [
+            "Laging ilagay ang mga mahahalagang dokumento sa Clearbook",
+            "Dalhin palagi ang levothyroxine at calcium tablets",
+            "Gamitin ang lapel mic lamang kung nasa eskwelahan",
+            "Pumunta sa Guidance Counselor para sa mental health concerns",
+            "Iwan ang laundry basket sa dorm",
+            "Uminom ng levothyroxine araw-araw, isa beses kada araw",
+            "Impake ang maduming damit tuwing Sabado para ilabas sa Miyerkules",
+            "Palitan ang bedsheets, pillowcase, at kumot tuwing Sabado alas-8:30",
+            "Tapusin ang pag-iimpake ng lahat ng gamit alas-9 AM Sabado",
+            "Magliligo tuwing Biyernes bago matulog"
+        ];
+
+        function populateTable() {
+            const tbody = document.getElementById('commandmentsTable');
+            
+            commandments.forEach((cmd, index) => {
+                const row = document.createElement('tr');
+                row.className = 'commandment-row border-b hover:bg-gray-50';
+                
+                // Number column
+                const numCell = document.createElement('td');
+                numCell.className = 'py-3 px-4';
+                numCell.textContent = index + 1;
+                
+                // Commandment column
+                const cmdCell = document.createElement('td');
+                cmdCell.className = 'py-3 px-4';
+                
+                // Split commandment into words and wrap each word in span
+                const words = cmd.split(' ');
+                words.forEach(word => {
+                    const span = document.createElement('span');
+                    span.className = 'highlight';
+                    span.textContent = word;
+                    span.addEventListener('click', () => speakWord(word));
+                    cmdCell.appendChild(span);
+                    
+                    // Add space after word except last one
+                    if (words.indexOf(word) < words.length - 1) {
+                        cmdCell.appendChild(document.createTextNode(' '));
+                    }
+                });
+                
+                // Action column
+                const actionCell = document.createElement('td');
+                actionCell.className = 'py-3 px-4 text-blue-600';
+                actionCell.textContent = 'Click word to hear voice';
+                
+                row.appendChild(numCell);
+                row.appendChild(cmdCell);
+                row.appendChild(actionCell);
+                tbody.appendChild(row);
+            });
+        }
+
+        function speakWord(word) {
+            // Remove any existing speaking indicators
+            document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+            
+            // Find clicked element and add speaking class
+            event.target.classList.add('speaking');
+            
+            // Create speech synthesis utterance
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = 'tl-PH'; // Tagalog Philippines
+            
+            // Speak the word
+            speechSynthesis.speak(utterance);
+            
+            // Remove speaking class after speech ends
+            utterance.onend = () => {
+                event.target.classList.remove('speaking');
+            };
+        }
+
+        // Initialize table when page loads
+        window.onload = populateTable;
+    </script>
+</body>
+</html>
